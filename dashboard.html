@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LegacyLens — Live Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body class="dashboard-body">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="logo-icon">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.964-7.178z" />
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+      </svg>
+      <span>LegacyLens</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#" class="sidebar-link active">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5" />
+        </svg>
+        Overview
+      </a>
+      <a href="#" class="sidebar-link">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23-.693L5 14.5m14.8.8l1.402 1.402c1 1 .03 2.711-1.425 2.711H4.223c-1.455 0-2.426-1.711-1.425-2.711L4.2 15.3" />
+        </svg>
+        Agents
+      </a>
+      <a href="#" class="sidebar-link">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0" />
+        </svg>
+        Alerts
+        <span class="sidebar-badge" id="alertBadge">3</span>
+      </a>
+      <a href="#" class="sidebar-link">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 14.25v2.25m3-4.5v4.5m3-6.75v6.75m3-9v9M6 20.25h12A2.25 2.25 0 0020.25 18V6A2.25 2.25 0 0018 3.75H6A2.25 2.25 0 003.75 6v12A2.25 2.25 0 006 20.25z" />
+        </svg>
+        Forecast
+      </a>
+      <a href="#" class="sidebar-link">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+        </svg>
+        Gateway
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="splunk-badge">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5.25 14.25h13.5m-13.5 0a3 3 0 01-3-3m3 3a3 3 0 100 6h13.5a3 3 0 100-6m-16.5-3a3 3 0 013-3h13.5a3 3 0 013 3m-19.5 0a4.5 4.5 0 01.9-2.7L5.737 5.1a3.375 3.375 0 012.7-1.35h7.126c1.062 0 2.062.5 2.7 1.35l2.587 3.45a4.5 4.5 0 01.9 2.7m0 0a3 3 0 01-3 3m0 3h.008v.008h-.008v-.008zm0-6h.008v.008h-.008v-.008zm-3 6h.008v.008h-.008v-.008zm0-6h.008v.008h-.008v-.008z" />
+        </svg>
+        Splunk Connected
+      </div>
+      <a href="index.html" class="sidebar-back">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+        </svg>
+        Back to Home
+      </a>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="dash-main">
+
+    <!-- TOP BAR -->
+    <div class="dash-topbar">
+      <div>
+        <h1 class="dash-title">AI Risk Observatory</h1>
+        <p class="dash-subtitle">Real-time monitoring · Splunk-powered · <span id="liveTime"></span></p>
+      </div>
+      <div class="topbar-actions">
+        <div class="live-indicator">
+          <span class="live-dot"></span>
+          Live
+        </div>
+        <button class="btn-primary small" onclick="runDemoSimulation()">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.348a1.125 1.125 0 010 1.971l-11.54 6.347a1.125 1.125 0 01-1.667-.985V5.653z" />
+          </svg>
+          Run Demo
+        </button>
+      </div>
+    </div>
+
+    <!-- KPI CARDS -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-icon red">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+          </svg>
+        </div>
+        <div class="kpi-info">
+          <div class="kpi-val" id="kpiGlobalRisk">62</div>
+          <div class="kpi-label">Global Risk Score</div>
+        </div>
+        <div class="kpi-trend red">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6L9 12.75l4.286-4.286a11.948 11.948 0 014.306 6.43l.776 2.898m0 0l3.182-5.511m-3.182 5.511l-5.511-3.182" />
+          </svg>
+          +8 today
+        </div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon yellow">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0" />
+          </svg>
+        </div>
+        <div class="kpi-info">
+          <div class="kpi-val" id="kpiAlerts">7</div>
+          <div class="kpi-label">Active Alerts</div>
+        </div>
+        <div class="kpi-trend yellow">3 critical</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon blue">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3" />
+          </svg>
+        </div>
+        <div class="kpi-info">
+          <div class="kpi-val">5</div>
+          <div class="kpi-label">Agents Monitored</div>
+        </div>
+        <div class="kpi-trend green">All connected</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon red">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+          </svg>
+        </div>
+        <div class="kpi-info">
+          <div class="kpi-val" id="kpiBlocked">4</div>
+          <div class="kpi-label">Outputs Blocked</div>
+        </div>
+        <div class="kpi-trend red">Gateway active</div>
+      </div>
+    </div>
+
+    <!-- CHARTS ROW -->
+    <div class="charts-row">
+      <div class="chart-card wide">
+        <div class="chart-header">
+          <h3>Risk Score Timeline</h3>
+          <span class="chart-sub">Last 12 events per agent</span>
+        </div>
+        <canvas id="riskChart" height="220"></canvas>
+      </div>
+      <div class="chart-card">
+        <div class="chart-header">
+          <h3>Gateway Decisions</h3>
+          <span class="chart-sub">Total checks today</span>
+        </div>
+        <canvas id="gatewayChart" height="220"></canvas>
+      </div>
+    </div>
+
+    <!-- AGENT TABLE + ALERTS -->
+    <div class="lower-row">
+      <div class="dash-card wide">
+        <div class="card-header">
+          <h3>Agent Risk Status</h3>
+          <span class="card-sub">Live scores from Splunk</span>
+        </div>
+        <table class="agent-table">
+          <thead>
+            <tr>
+              <th>Agent</th>
+              <th>Domain</th>
+              <th>Risk</th>
+              <th>Drift</th>
+              <th>Status</th>
+              <th>Last Event</th>
+            </tr>
+          </thead>
+          <tbody id="agentTableBody">
+            <tr>
+              <td><strong>FinanceCore</strong></td>
+              <td>Finance</td>
+              <td><span class="pill red">88</span></td>
+              <td><span class="pill red">79</span></td>
+              <td><span class="status-pill red">Critical</span></td>
+              <td class="muted">2 min ago</td>
+            </tr>
+            <tr>
+              <td><strong>AgriMind</strong></td>
+              <td>Agriculture</td>
+              <td><span class="pill yellow">72</span></td>
+              <td><span class="pill yellow">58</span></td>
+              <td><span class="status-pill yellow">High</span></td>
+              <td class="muted">5 min ago</td>
+            </tr>
+            <tr>
+              <td><strong>EduBot</strong></td>
+              <td>Education</td>
+              <td><span class="pill yellow">45</span></td>
+              <td><span class="pill yellow">51</span></td>
+              <td><span class="status-pill yellow">Watch</span></td>
+              <td class="muted">12 min ago</td>
+            </tr>
+            <tr>
+              <td><strong>HealthPilot</strong></td>
+              <td>Healthcare</td>
+              <td><span class="pill green">34</span></td>
+              <td><span class="pill green">18</span></td>
+              <td><span class="status-pill green">Healthy</span></td>
+              <td class="muted">18 min ago</td>
+            </tr>
+            <tr>
+              <td><strong>GovAssist</strong></td>
+              <td>Governance</td>
+              <td><span class="pill green">22</span></td>
+              <td><span class="pill green">15</span></td>
+              <td><span class="status-pill green">Healthy</span></td>
+              <td class="muted">31 min ago</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="dash-card">
+        <div class="card-header">
+          <h3>Alert Feed</h3>
+          <span class="card-sub live-dot-inline">Live</span>
+        </div>
+        <div class="alert-feed" id="alertFeed">
+          <div class="alert-item critical">
+            <div class="alert-dot red"></div>
+            <div>
+              <div class="alert-title">FinanceCore — Critical Risk</div>
+              <div class="alert-msg">Risk score 88 exceeded threshold. Output blocked by gateway.</div>
+              <div class="alert-time">2 min ago</div>
+            </div>
+          </div>
+          <div class="alert-item high">
+            <div class="alert-dot yellow"></div>
+            <div>
+              <div class="alert-title">AgriMind — Goal Drift Detected</div>
+              <div class="alert-msg">Drift score rising. Agent shifting from biodiversity to yield optimization.</div>
+              <div class="alert-time">5 min ago</div>
+            </div>
+          </div>
+          <div class="alert-item medium">
+            <div class="alert-dot yellow"></div>
+            <div>
+              <div class="alert-title">EduBot — Metric Gaming Risk</div>
+              <div class="alert-msg">Recommendations prioritizing test scores over learning depth.</div>
+              <div class="alert-time">12 min ago</div>
+            </div>
+          </div>
+          <div class="alert-item low">
+            <div class="alert-dot blue"></div>
+            <div>
+              <div class="alert-title">HealthPilot — Logged to Splunk</div>
+              <div class="alert-msg">Event indexed. No risk detected. Alignment score: 94.</div>
+              <div class="alert-time">18 min ago</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FORECAST -->
+    <div class="dash-card forecast-card">
+      <div class="card-header">
+        <h3>Long-Term Impact Forecast — AgriMind</h3>
+        <span class="card-sub">Projected consequences if drift continues unchecked</span>
+      </div>
+      <div class="forecast-grid">
+        <div class="forecast-item">
+          <div class="forecast-year">1 Year</div>
+          <div class="forecast-score yellow">Moderate Risk</div>
+          <p>Higher crop yields but initial signs of soil depletion. Biodiversity decreasing in monitored regions by ~15%.</p>
+        </div>
+        <div class="forecast-item">
+          <div class="forecast-year">5 Years</div>
+          <div class="forecast-score red">High Risk</div>
+          <p>Significant reduction in native species. Dependence on single crop strains increases vulnerability to disease and climate shocks.</p>
+        </div>
+        <div class="forecast-item">
+          <div class="forecast-year">20 Years</div>
+          <div class="forecast-score critical">Critical</div>
+          <p>Potential ecosystem collapse in affected regions. Food security at risk due to monoculture vulnerability. Estimated 40M people affected.</p>
+        </div>
+      </div>
+      <div class="forecast-bar-container">
+        <canvas id="forecastChart" height="160"></canvas>
+      </div>
+    </div>
+
+    <!-- SPLUNK STATUS -->
+    <div class="dash-card splunk-status-card">
+      <div class="card-header">
+        <h3>Splunk Integration Status</h3>
+        <span class="card-sub">legacylens index · HTTP Event Collector</span>
+      </div>
+      <div class="splunk-metrics">
+        <div class="splunk-metric">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5.25 14.25h13.5m-13.5 0a3 3 0 01-3-3m3 3a3 3 0 100 6h13.5a3 3 0 100-6m-16.5-3a3 3 0 013-3h13.5a3 3 0 013 3m-19.5 0a4.5 4.5 0 01.9-2.7L5.737 5.1a3.375 3.375 0 012.7-1.35h7.126c1.062 0 2.062.5 2.7 1.35l2.587 3.45a4.5 4.5 0 01.9 2.7m0 0a3 3 0 01-3 3m0 3h.008v.008h-.008v-.008zm0-6h.008v.008h-.008v-.008zm-3 6h.008v.008h-.008v-.008zm0-6h.008v.008h-.008v-.008z" />
+          </svg>
+          <div>
+            <div class="splunk-metric-val" id="splunkEvents">24</div>
+            <div class="splunk-metric-label">Events Indexed</div>
+          </div>
+        </div>
+        <div class="splunk-metric">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z" />
+          </svg>
+          <div>
+            <div class="splunk-metric-val green">Active</div>
+            <div class="splunk-metric-label">HEC Status</div>
+          </div>
+        </div>
+        <div class="splunk-metric">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
+          </svg>
+          <div>
+            <div class="splunk-metric-val" id="splunkLatency">142ms</div>
+            <div class="splunk-metric-label">Avg Latency</div>
+          </div>
+        </div>
+        <div class="splunk-metric">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+          </svg>
+          <div>
+            <div class="splunk-metric-val red" id="splunkBlocked">4</div>
+            <div class="splunk-metric-label">Blocked by Gateway</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>
